@@ -1,0 +1,40 @@
+class MyHashSet {
+    private static final int  BUCKET_SIZE = 5;
+    private final LinkedList<Integer>[] buckets;
+    public MyHashSet() {
+        buckets = new LinkedList[BUCKET_SIZE];
+    }
+
+    private int hash(int key){
+        return key % BUCKET_SIZE;
+    }
+    public void add(int key) {
+        int index = hash(key);
+        if(buckets[index] == null){
+            buckets[index] = new LinkedList<>();
+        }
+        if (!buckets[index].contains(key)){
+            buckets[index].add(key);
+        }
+    }
+    
+    public void remove(int key) {
+        int index = hash(key);
+        if (buckets[index] != null){
+            buckets[index].remove((Integer) key);
+        }
+    }
+    
+    public boolean contains(int key) {
+        int index = hash(key);
+        return buckets[index] != null && buckets[index].contains(key);
+    }
+}
+
+/**
+ * Your MyHashSet object will be instantiated and called as such:
+ * MyHashSet obj = new MyHashSet();
+ * obj.add(key);
+ * obj.remove(key);
+ * boolean param_3 = obj.contains(key);
+ */
